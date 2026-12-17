@@ -2,7 +2,7 @@
 
 set -Ee
 
-VERSION="v0.2.0" 
+VERSION="v0.2.1" 
 
 error_handler() {
     printf "\nError occured while executing \"$BASH_COMMAND\" at line: $BASH_LINENO\n" >&2
@@ -20,7 +20,7 @@ config["applications:system"]="base linux linux-firmware sudo grub dosfstools mt
 
 config["applications:other"]="helix zed starship aria2 rustup vlc telegram-desktop thunderbird rhythmbox libreoffice-fresh"
 
-config["desktop_environment:kde"]="sddm breeze breeze-gtk breeze-plymouth drkonqi kde-gtk-config kgamma kinfocenter kmenuedit kpipewire kscreen kscreenlocker ksystemstats kwin libkscreen libksysguard ocean-sound-theme plasma-desktop plasma-disks plasma-firewall plasma-nm plasma-pa plasma-systemmonitor plasma-workspace plasma-workspace-wallpapers plymouth-kcm polkit-kde-agent powerdevil print-manager sddm-kcm systemsettings ark dolphin elisa ffmpegthumbs gwenview kamera kcalc kclock kdeconnect konsole okular partitionmanager spectacle system-config-printer"
+config["desktop_environment:kde"]="sddm breeze breeze-gtk breeze-plymouth drkonqi kde-gtk-config kinfocenter kmenuedit kpipewire kscreen kscreenlocker ksystemstats kwin libkscreen libksysguard ocean-sound-theme plasma-desktop plasma-disks plasma-firewall plasma-nm plasma-pa plasma-systemmonitor plasma-workspace plasma-workspace-wallpapers plymouth-kcm polkit-kde-agent powerdevil print-manager sddm-kcm systemsettings ark dolphin elisa ffmpegthumbs gwenview kamera kcalc kclock kdeconnect konsole okular partitionmanager spectacle system-config-printer"
 config["desktop_environment:gnome"]=""
 config["desktop_environment:xfce"]=""
 config["desktop_environment:hyprland"]="hyprland uwsm greetd-regreet kitty  pipewire wireplumber dunst libnotify xdg-desktop-portal-hyprland xdg-desktop-portal-gtk hyprpolkitagent qt5-wayland qt6-wayland waybar hyprpaper rofi brightnessctl"
@@ -29,7 +29,7 @@ config["extra:cpu:amd"]="amd-ucode"
 config["extra:cpu:intel"]="intel-ucode"
 config["extra:gpu:amd"]="vulkan-radeon"
 config["extra:gpu:intel"]="vulkan-intel"
-config["extra:gpu:nvidia"]="nvidia"
+config["extra:gpu:nvidia"]="nvidia-open"
 config["extra:os:dual"]="os-prober"
 config["extra:os:uefi"]="efibootmgr"
 
