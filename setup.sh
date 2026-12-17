@@ -2,7 +2,7 @@
 
 set -Ee
 
-VERSION="v0.2.8" 
+VERSION="v0.2.9" 
 
 error_handler() {
     printf "\nError occured while executing \"$BASH_COMMAND\" at line: $BASH_LINENO\n" >&2
