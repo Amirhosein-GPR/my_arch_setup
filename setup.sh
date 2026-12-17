@@ -2,7 +2,7 @@
 
 set -Ee
 
-VERSION="v0.2.3" 
+VERSION="v0.2.4" 
 
 error_handler() {
     printf "\nError occured while executing \"$BASH_COMMAND\" at line: $BASH_LINENO\n" >&2
@@ -251,7 +251,7 @@ paru -Syu visual-studio-code-bin --needed
 EOF
 
 print_subtitle "Executing Post Script"
-chmod +x /home/"${config["username"]}"/Desktop/post_script.sh
+chmod +x /mnt/home/"${config["username"]}"/Desktop/post_script.sh
 arch-chroot -u "${config["username"]}" /mnt bash -c "cd /home/"${config["username"]}"/Desktop && ./post_script.sh"
 
 print_title "Installing Some Useful Applications"
