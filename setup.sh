@@ -2,7 +2,7 @@
 
 set -Ee
 
-VERSION="v0.2.7" 
+VERSION="v0.2.8" 
 
 error_handler() {
     printf "\nError occured while executing \"$BASH_COMMAND\" at line: $BASH_LINENO\n" >&2
@@ -273,7 +273,7 @@ print_subtitle "Installing Defyx"
 arch-chroot -u "${config["username"]}" /mnt aria2c --continue=true "https://github.com/UnboundTechCo/defyxVPN/releases/latest/download/DefyxVPN-Linux.AppImage" -d "/home/"${config["username"]}"/Applications"
 
 print_subtitle "Installing PattN"
-arch-chroot -u "${config["username"]}" /mnt aria2c --continue=true "https://github.com/patterniha/PattN/releases/latest/download/PattN-linux-64-aot.zip" -d "/home/"${config["username"]}"/Applications/PattN"
+arch-chroot -u "${config["username"]}" /mnt aria2c --continue=true "https://github.com/patterniha/PattN/releases/latest/download/PattN-linux-64-aot.zip" -d "/home/"${config["username"]}"/Applications"
 arch-chroot -u "${config["username"]}" /mnt mkdir -p "/home/"${config["username"]}"/Applications/pattn"
 arch-chroot -u "${config["username"]}" /mnt unzip "/home/"${config["username"]}"/Applications/PattN-linux-64-aot.zip" -d "/home/"${config["username"]}"/Applications/pattn"
 
