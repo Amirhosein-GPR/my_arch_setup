@@ -2,7 +2,7 @@
 
 set -Ee
 
-VERSION="v0.2.10" 
+VERSION="v0.2.11" 
 
 error_handler() {
     printf "\nError occured while executing \"$BASH_COMMAND\" at line: $BASH_LINENO\n" >&2
@@ -16,7 +16,7 @@ trap error_handler ERR
 declare -A config
 
 # Packages Constants
-config["applications:system"]="base linux linux-firmware sudo grub dosfstools mtools networkmanager git base-devel cliphist unzip unrar 7zip noto-fonts-emoji ttf-jetbrains-mono-nerd zsh zsh-autosuggestions zsh-syntax-highlighting ssh-tools power-profiles-daemon fuse"
+config["applications:system"]="base linux linux-firmware sudo grub dosfstools mtools networkmanager git less base-devel cliphist unzip unrar 7zip noto-fonts-emoji ttf-jetbrains-mono-nerd zsh zsh-autosuggestions zsh-syntax-highlighting ssh-tools power-profiles-daemon fuse"
 
 config["applications:other"]="helix zed starship aria2 rustup vlc telegram-desktop thunderbird rhythmbox libreoffice-fresh"
 
