@@ -2,7 +2,7 @@
 
 set -Ee
 
-VERSION="v0.2.5" 
+VERSION="v0.2.6" 
 
 error_handler() {
     printf "\nError occured while executing \"$BASH_COMMAND\" at line: $BASH_LINENO\n" >&2
@@ -245,12 +245,12 @@ EOF
 # paru -Syu optimus-manager optimus-manager-qt --needed
 # EOF
 
-print_subtitle "Adding Visual Studio Code Installation to Post Script"
+print_title "Adding Visual Studio Code Installation to Post Script"
 cat << EOF >> /mnt/home/"${config["username"]}"/Desktop/post_script.sh
 paru -Syu visual-studio-code-bin --needed
 EOF
 
-print_subtitle "Making Post Script Executable"
+print_title "Making Post Script Executable"
 chmod +x /mnt/home/"${config["username"]}"/Desktop/post_script.sh
 
 print_title "Installing Some Useful Applications"
