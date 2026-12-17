@@ -16,7 +16,7 @@ trap error_handler ERR
 declare -A config
 
 # Packages Constants
-config["applications:system"]="base linux linux-firmware sudo grub dosfstools mtools networkmanager git base-devel cliphist unrar 7zip noto-fonts-emoji ttf-jetbrains-mono-nerd zsh zsh-autosuggestions zsh-syntax-highlighting ssh-tools power-profiles-daemon fuse"
+config["applications:system"]="base linux linux-firmware sudo grub dosfstools mtools networkmanager git base-devel cliphist unzip unrar 7zip noto-fonts-emoji ttf-jetbrains-mono-nerd zsh zsh-autosuggestions zsh-syntax-highlighting ssh-tools power-profiles-daemon fuse"
 
 config["applications:other"]="helix zed starship aria2 rustup vlc telegram-desktop thunderbird rhythmbox libreoffice-fresh"
 
