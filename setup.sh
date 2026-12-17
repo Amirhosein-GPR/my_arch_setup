@@ -2,7 +2,7 @@
 
 set -Ee
 
-VERSION="v0.2.6" 
+VERSION="v0.2.7" 
 
 error_handler() {
     printf "\nError occured while executing \"$BASH_COMMAND\" at line: $BASH_LINENO\n" >&2
@@ -72,7 +72,7 @@ print_title() {
 print_subtitle() {
     sleep 1
     local title="$1"
-    printf "\n===> $title <==="
+    printf "\n===> $title <===\n"
     ((current_step+=1))
     sleep 1
 }
