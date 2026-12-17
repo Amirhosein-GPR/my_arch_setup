@@ -2,7 +2,7 @@
 
 set -Ee
 
-VERSION="v0.2.1" 
+VERSION="v0.2.2" 
 
 error_handler() {
     printf "\nError occured while executing \"$BASH_COMMAND\" at line: $BASH_LINENO\n" >&2
@@ -216,35 +216,46 @@ print_title "Creating Desktop Directory"
 mkdir -p /mnt/home/"${config["username"]}"/Desktop
 chown -R 1000:1000 "/mnt/home/${config["username"]}/Desktop"
 
-# print_title "Installing RTL8821CE Driver"
+print_title "Creating Post Script"
+cat << EOF >> /mnt/home/"${config["username"]}"/Desktop/post_script.sh
+#!/bin/bash
+EOF
+
+# print_title "Adding RTL8821CE Driver Installation to Post Script"
 # arch-chroot /mnt sudo pacman -Syu linux-headers dkms bc --needed
 # arch-chroot -u "${config["username"]}" /mnt git clone https://github.com/tomaspinho/rtl8821ce.git /home/"${config["username"]}"/Desktop/rtl8821ce
-# arch-chroot -u "${config["username"]}" /mnt bash -c "
+# cat << EOF >> /mnt/home/"${config["username"]}"/Desktop/post_script.sh
 # cd /home/${config["username"]}/Desktop/rtl8821ce
 # sudo ./dkms-remove.sh
 # sudo ./dkms-install.sh
 # cd ..
 # sudo rm -r /home/${config["username"]}/Desktop/rtl8821ce
 # echo 'blacklist rtw88_8821ce' | sudo tee /etc/modprobe.d/blacklist.conf
-# "
+# EOF
 
-print_title "Installing Canon Printer Driver (cnrdrvcups-lb)"
-arch-chroot -u "${config["username"]}" /mnt bash -c "
-paru -Syu cups cnrdrvcups-lb
-systemctl enable cups
-"
+print_title "Adding Canon Printer Driver (cnrdrvcups-lb) Installation to Post Script"
+cat << EOF >> /mnt/home/"${config["username"]}"/Desktop/post_script.sh
+#!/bin/bash
+paru -Syu cups cnrdrvcups-lb --needed
+sudo systemctl enable cups
+EOF
 
-# print_title "Installing Optimus Manager"
-# arch-chroot -u "${config["username"]}" /mnt bash -c "
-# paru -Syu optimus-manager optimus-manager-qt
-# "
+# print_title "Adding Optimus Manager Installation to Post Script"
+# cat << EOF >> /mnt/home/"${config["username"]}"/Desktop/post_script.sh
+# paru -Syu optimus-manager optimus-manager-qt --needed
+# EOF
+
+print_subtitle "Adding Visual Studio Code Installation to Post Script"
+cat << EOF >> /mnt/home/"${config["username"]}"/Desktop/post_script.sh
+paru -Syu visual-studio-code-bin --needed
+EOF
+
+print_subtitle "Executing Post Script"
+arch-chroot -u "${config["username"]}" /mnt bash -c "cd /home/"${config["username"]}"/Desktop && ./post_script.sh"
 
 print_title "Installing Some Useful Applications"
 
-print_subtitle "Installing Visual Studio Code"
-arch-chroot -u "${config["username"]}" /mnt bash -c "
-paru -Syu visual-studio-code-bin --needed
-"
+print_subtitle "Creating Applications Directory"
 arch-chroot -u "${config["username"]}" /mnt mkdir -p /home/"${config["username"]}"/Applications/
 
 print_subtitle "Installing Zen Browser"
