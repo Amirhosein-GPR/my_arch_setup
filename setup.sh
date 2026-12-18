@@ -6,7 +6,7 @@ fi
 
 set -Ee
 
-VERSION="v0.2.16" 
+VERSION="v0.2.17" 
 
 error_handler() {
     printf "\nError occured while executing \"$BASH_COMMAND\" at line: $BASH_LINENO\n" >&2
@@ -118,7 +118,6 @@ print_logo
 # fdisk "${config["disk_name"]}"
 timedatectl
 
-sefsef
 print_title "Formatting Selected Partitions"
 
 # mkfs.fat -F32 "${config["uefi_partition"]}"
