@@ -6,7 +6,7 @@ fi
 
 set -Ee
 
-VERSION="v0.2.17" 
+VERSION="v0.2.18" 
 
 error_handler() {
     printf "\nError occured while executing \"$BASH_COMMAND\" at line: $BASH_LINENO\n" >&2
@@ -14,8 +14,6 @@ error_handler() {
     local exclude_start="$(grep -Pn '^#START_EXECUTION_FLAG$' setup.sh | cut -d: -f1)"
     ((exclude_start+=1))
     ((exclude_end-=1))
-    echo $exclude_start
-    echo $exclude_end
     if [[ "$exclude_start" -le "$exclude_end" ]]; then
         echo "${exclude_start},${exclude_end}d"
         sed -i "${exclude_start},${exclude_end}d" setup.sh
