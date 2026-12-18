@@ -2,7 +2,7 @@
 
 set -Ee
 
-VERSION="v0.2.14" 
+VERSION="v0.2.15" 
 
 error_handler() {
     printf "\nError occured while executing \"$BASH_COMMAND\" at line: $BASH_LINENO\n" >&2
@@ -204,7 +204,7 @@ arch-chroot /mnt mkinitcpio -P
 
 print_title "Installing Some Fonts"
 mkdir -p /mnt/usr/local/share/fonts/v/
-cp ./backup/Arad_2.5.1/* /mnt/usr/local/share/fonts/v/
+cp ./backup/estedad-5.0/* /mnt/usr/local/share/fonts/e/
 
 print_title "Changing The Shell & Restoring Configurations (ZSH, KDE Settings)"
 arch-chroot -u "${config["username"]}" /mnt chsh -s $(which zsh)
