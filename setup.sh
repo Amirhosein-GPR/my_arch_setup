@@ -2,7 +2,7 @@
 
 set -Ee
 
-VERSION="v0.2.11" 
+VERSION="v0.2.13" 
 
 error_handler() {
     printf "\nError occured while executing \"$BASH_COMMAND\" at line: $BASH_LINENO\n" >&2
@@ -20,7 +20,7 @@ config["applications:system"]="base linux linux-firmware sudo grub dosfstools mt
 
 config["applications:other"]="helix zed starship aria2 rustup vlc telegram-desktop thunderbird rhythmbox libreoffice-fresh"
 
-config["desktop_environment:kde"]="sddm breeze breeze-gtk breeze-plymouth drkonqi kde-gtk-config kinfocenter kmenuedit kpipewire kscreen kscreenlocker ksystemstats kwin libkscreen libksysguard ocean-sound-theme plasma-desktop plasma-disks plasma-firewall plasma-nm plasma-pa plasma-systemmonitor plasma-workspace plasma-workspace-wallpapers plymouth-kcm polkit-kde-agent powerdevil print-manager sddm-kcm systemsettings ark dolphin elisa ffmpegthumbs gwenview kamera kcalc kclock kdeconnect konsole okular partitionmanager spectacle system-config-printer"
+config["desktop_environment:kde"]="plasma-login-manager breeze breeze-gtk breeze-plymouth drkonqi kde-gtk-config kinfocenter kmenuedit kpipewire kscreen kscreenlocker ksystemstats kwin libkscreen libksysguard ocean-sound-theme plasma-desktop plasma-disks plasma-firewall plasma-nm plasma-pa plasma-systemmonitor plasma-workspace plasma-workspace-wallpapers plymouth-kcm polkit-kde-agent powerdevil print-manager systemsettings ark dolphin elisa ffmpegthumbs gwenview kamera kcalc kclock kdeconnect konsole okular partitionmanager spectacle system-config-printer"
 config["desktop_environment:gnome"]=""
 config["desktop_environment:xfce"]=""
 config["desktop_environment:hyprland"]="hyprland uwsm greetd-regreet kitty  pipewire wireplumber dunst libnotify xdg-desktop-portal-hyprland xdg-desktop-portal-gtk hyprpolkitagent qt5-wayland qt6-wayland waybar hyprpaper rofi brightnessctl"
@@ -30,6 +30,7 @@ config["extra:cpu:intel"]="intel-ucode"
 config["extra:gpu:amd"]="vulkan-radeon"
 config["extra:gpu:intel"]="vulkan-intel"
 config["extra:gpu:nvidia"]="nvidia-open"
+config["extra:gpu:nvidia_legacy"]="nvidia-580xx-dkms linux-headers"
 config["extra:os:dual"]="os-prober"
 config["extra:os:uefi"]="efibootmgr"
 
@@ -41,7 +42,7 @@ config["installation_packages"]="${config["installation_packages"]} ${config["ap
 config["installation_packages"]="${config["installation_packages"]} ${config["desktop_environment:kde"]}"
 config["installation_packages"]="${config["installation_packages"]} ${config["extra:cpu:amd"]}"
 # config["installation_packages"]="${config["installation_packages"]} ${config["extra:gpu:intel"]}"
-config["installation_packages"]="${config["installation_packages"]} ${config["extra:gpu:nvidia"]}"
+# config["installation_packages"]="${config["installation_packages"]} ${config["extra:gpu:nvidia"]}"
 config["installation_packages"]="${config["installation_packages"]} ${config["extra:os:dual"]}"
 # config["installation_packages"]="${config["installation_packages"]} ${config["extra:os:uefi"]}"
 ###
@@ -148,7 +149,7 @@ print_title "Beutifying And Enabling Parallel Downloads For Pacman (On Local Mac
 config_pacman "/mnt/etc/pacman.conf"
 
 print_title "Configuring Desktop Environment"
-arch-chroot /mnt systemctl enable sddm
+arch-chroot /mnt systemctl enable plasmalogin.service
 
 print_title "Generating File System Table"
 genfstab -U /mnt > /mnt/etc/fstab
@@ -238,6 +239,11 @@ cat << EOF >> /mnt/home/"${config["username"]}"/Desktop/post_script.sh
 #!/bin/bash
 paru -Syu cups cnrdrvcups-lb --needed
 sudo systemctl enable cups
+EOF
+
+print_title "Adding Legacy Nvidia Installation to Post Script"
+cat << EOF >> /mnt/home/"${config["username"]}"/Desktop/post_script.sh
+paru -Syu ${config["extra:gpu:nvidia_legacy"]} --needed
 EOF
 
 # print_title "Adding Optimus Manager Installation to Post Script"
