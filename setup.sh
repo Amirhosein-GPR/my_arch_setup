@@ -1,14 +1,25 @@
 #!/bin/bash
 
+if [[ ! -f "backup_setup.sh" ]]; then
+    cp setup.sh backup_setup.sh
+fi
+
 set -Ee
 
-VERSION="v0.2.15" 
+VERSION="v0.2.16" 
 
 error_handler() {
     printf "\nError occured while executing \"$BASH_COMMAND\" at line: $BASH_LINENO\n" >&2
     local exclude_end="$BASH_LINENO"
     local exclude_start="$(grep -Pn '^#START_EXECUTION_FLAG$' setup.sh | cut -d: -f1)"
-    sed -e "$((exclude_start+1)),$((exclude_end - 1))d" setup.sh > setup_continue.sh
+    ((exclude_start+=1))
+    ((exclude_end-=1))
+    echo $exclude_start
+    echo $exclude_end
+    if [[ "$exclude_start" -le "$exclude_end" ]]; then
+        echo "${exclude_start},${exclude_end}d"
+        sed -i "${exclude_start},${exclude_end}d" setup.sh
+    fi
 }
 
 trap error_handler ERR
@@ -107,6 +118,7 @@ print_logo
 # fdisk "${config["disk_name"]}"
 timedatectl
 
+sefsef
 print_title "Formatting Selected Partitions"
 
 # mkfs.fat -F32 "${config["uefi_partition"]}"
