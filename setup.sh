@@ -2,7 +2,7 @@
 
 set -Ee
 
-VERSION="v0.2.13" 
+VERSION="v0.2.14" 
 
 error_handler() {
     printf "\nError occured while executing \"$BASH_COMMAND\" at line: $BASH_LINENO\n" >&2
@@ -236,7 +236,6 @@ EOF
 
 print_title "Adding Canon Printer Driver (cnrdrvcups-lb) Installation to Post Script"
 cat << EOF >> /mnt/home/"${config["username"]}"/Desktop/post_script.sh
-#!/bin/bash
 paru -Syu cups cnrdrvcups-lb --needed
 sudo systemctl enable cups
 EOF
