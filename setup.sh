@@ -6,7 +6,7 @@ fi
 
 set -Ee
 
-VERSION="v0.2.22" 
+VERSION="v0.2.23" 
 
 error_handler() {
     printf "\nError occured while executing \"$BASH_COMMAND\" at line: $BASH_LINENO\n" >&2
@@ -256,7 +256,7 @@ EOF
 
 # print_title "Adding Nvidia Prime and switcheroo-control Installation to Post Script"
 # cat << EOF >> /mnt/home/"${config["username"]}"/Desktop/post_script.sh
-# paru -Syu nvidia-prime switcheroo-control --needed
+# pacman -Syu nvidia-prime switcheroo-control --needed
 sudo systemctl enable switcheroo-control
 # EOF
 
