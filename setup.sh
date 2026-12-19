@@ -6,7 +6,7 @@ fi
 
 set -Ee
 
-VERSION="v0.2.18" 
+VERSION="v0.2.19" 
 
 error_handler() {
     printf "\nError occured while executing \"$BASH_COMMAND\" at line: $BASH_LINENO\n" >&2
