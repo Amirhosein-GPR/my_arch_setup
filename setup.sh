@@ -6,7 +6,7 @@ fi
 
 set -Ee
 
-VERSION="v0.2.19" 
+VERSION="v0.2.20" 
 
 error_handler() {
     printf "\nError occured while executing \"$BASH_COMMAND\" at line: $BASH_LINENO\n" >&2
@@ -207,8 +207,8 @@ rm -r /mnt/home/"${config["username"]}"/paru-bin
 
 print_title "Configuring Some Nvidia GPU Settings"
 echo "options nvidia_drm modeset=1" > /mnt/etc/modprobe.d/nvidia.conf
-# sed -i "s/MODULES=()/MODULES=(i915 nvidia nvidia_modeset nvidia_uvm nvidia_drm)/" /etc/mkinitcpio.conf
-sed -i "s/MODULES=()/MODULES=(nvidia nvidia_modeset nvidia_uvm nvidia_drm)/g" /etc/mkinitcpio.conf
+# sed -i "s/MODULES=()/MODULES=(i915 nvidia nvidia_modeset nvidia_uvm nvidia_drm)/" /mnt/etc/mkinitcpio.conf
+sed -i "s/MODULES=()/MODULES=(nvidia nvidia_modeset nvidia_uvm nvidia_drm)/g" /mnt/etc/mkinitcpio.conf
 arch-chroot /mnt mkinitcpio -P
 
 print_title "Installing Some Fonts"
