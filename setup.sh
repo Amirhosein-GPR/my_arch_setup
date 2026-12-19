@@ -6,7 +6,7 @@ fi
 
 set -Ee
 
-VERSION="v0.2.20" 
+VERSION="v0.2.21" 
 
 error_handler() {
     printf "\nError occured while executing \"$BASH_COMMAND\" at line: $BASH_LINENO\n" >&2
@@ -254,9 +254,9 @@ cat << EOF >> /mnt/home/"${config["username"]}"/Desktop/post_script.sh
 paru -Syu ${config["extra:gpu:nvidia_legacy"]} --needed
 EOF
 
-# print_title "Adding Optimus Manager Installation to Post Script"
+# print_title "Adding Nvidia Prime and switcheroo-control Installation to Post Script"
 # cat << EOF >> /mnt/home/"${config["username"]}"/Desktop/post_script.sh
-# paru -Syu optimus-manager optimus-manager-qt --needed
+# paru -Syu nvidia-prime switcheroo-control --needed
 # EOF
 
 print_title "Adding Visual Studio Code Installation to Post Script"
