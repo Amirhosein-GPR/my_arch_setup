@@ -212,7 +212,7 @@ sed -i "s/MODULES=()/MODULES=(nvidia nvidia_modeset nvidia_uvm nvidia_drm)/g" /e
 arch-chroot /mnt mkinitcpio -P
 
 print_title "Installing Some Fonts"
-mkdir -p /mnt/usr/local/share/fonts/v/
+mkdir -p /mnt/usr/local/share/fonts/e/
 cp ./backup/estedad-5.0/* /mnt/usr/local/share/fonts/e/
 
 print_title "Changing The Shell & Restoring Configurations (ZSH, KDE Settings)"
