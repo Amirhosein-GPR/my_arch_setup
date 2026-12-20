@@ -6,7 +6,7 @@ fi
 
 set -Ee
 
-VERSION="v0.2.23" 
+VERSION="v0.2.24" 
 
 error_handler() {
     printf "\nError occured while executing \"$BASH_COMMAND\" at line: $BASH_LINENO\n" >&2
@@ -27,7 +27,7 @@ declare -A config
 # Packages Constants
 config["applications:system"]="base linux linux-firmware sudo grub dosfstools mtools networkmanager git less base-devel cliphist unzip unrar 7zip noto-fonts-emoji ttf-jetbrains-mono-nerd zsh zsh-autosuggestions zsh-syntax-highlighting ssh-tools power-profiles-daemon fuse"
 
-config["applications:other"]="helix zed starship aria2 rustup vlc telegram-desktop thunderbird rhythmbox libreoffice-fresh"
+config["applications:other"]="helix zed starship aria2 rustup vlc telegram-desktop thunderbird rhythmbox libreoffice-fresh proxychains-ng"
 
 config["desktop_environment:kde"]="plasma-login-manager breeze breeze-gtk breeze-plymouth drkonqi kde-gtk-config kinfocenter kmenuedit kpipewire kscreen kscreenlocker ksystemstats kwin libkscreen libksysguard ocean-sound-theme plasma-desktop plasma-disks plasma-firewall plasma-nm plasma-pa plasma-systemmonitor plasma-workspace plasma-workspace-wallpapers plymouth-kcm polkit-kde-agent powerdevil print-manager systemsettings ark dolphin elisa ffmpegthumbs gwenview kamera kcalc kclock kdeconnect konsole okular partitionmanager spectacle system-config-printer"
 config["desktop_environment:gnome"]=""
@@ -214,6 +214,34 @@ arch-chroot /mnt mkinitcpio -P
 print_title "Installing Some Fonts"
 mkdir -p /mnt/usr/local/share/fonts/e/
 cp ./backup/estedad-5.0/* /mnt/usr/local/share/fonts/e/
+
+print_title "Configuring Arabic and Persian Fonts"
+cat << EOF >> /mnt/etc/fonts/conf.d/99-arabic-persian-font.conf
+<?xml version="1.0"?>
+<!DOCTYPE fontconfig SYSTEM "fonts.dtd">
+<fontconfig>
+    <!-- Persian -->
+    <match>
+        <test name="lang" compare="contains">
+            <string>fa</string>
+        </test>
+        <edit name="family" mode="prepend" binding="strong">
+            <string>Estedad</string>
+        </edit>
+    </match>
+
+    <!-- Arabic -->
+    <match>
+        <test name="lang" compare="contains">
+            <string>ar</string>
+        </test>
+        <edit name="family" mode="prepend" binding="strong">
+            <string>Estedad</string>
+        </edit>
+    </match>
+</fontconfig>
+EOF
+arch-chroot -u "${config["username"]}" /mnt sudo fc-cache -f
 
 print_title "Changing The Shell & Restoring Configurations (ZSH, KDE Settings)"
 arch-chroot -u "${config["username"]}" /mnt chsh -s $(which zsh)
