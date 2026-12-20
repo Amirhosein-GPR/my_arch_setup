@@ -6,7 +6,7 @@ fi
 
 set -Ee
 
-VERSION="v0.2.24" 
+VERSION="v0.2.25" 
 
 error_handler() {
     printf "\nError occured while executing \"$BASH_COMMAND\" at line: $BASH_LINENO\n" >&2
@@ -40,7 +40,7 @@ config["extra:gpu:amd"]="vulkan-radeon"
 config["extra:gpu:intel"]="vulkan-intel"
 config["extra:gpu:nvidia"]="nvidia-open"
 config["extra:gpu:nvidia_legacy"]="nvidia-580xx-dkms linux-headers"
-config["extra:os:dual"]="os-prober"
+config["extra:os:dual"]="os-prober ntfs-3g"
 config["extra:os:uefi"]="efibootmgr"
 
 ###
