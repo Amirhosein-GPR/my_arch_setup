@@ -6,7 +6,7 @@ fi
 
 set -Ee
 
-VERSION="v0.2.25" 
+VERSION="v0.2.26" 
 
 error_handler() {
     printf "\nError occured while executing \"$BASH_COMMAND\" at line: $BASH_LINENO\n" >&2
@@ -25,7 +25,7 @@ trap error_handler ERR
 declare -A config
 
 # Packages Constants
-config["applications:system"]="base linux linux-firmware sudo grub dosfstools mtools networkmanager git less base-devel cliphist unzip unrar 7zip noto-fonts-emoji ttf-jetbrains-mono-nerd zsh zsh-autosuggestions zsh-syntax-highlighting ssh-tools power-profiles-daemon fuse"
+config["applications:system"]="base linux linux-firmware sudo grub dosfstools mtools networkmanager git less base-devel cliphist unzip unrar 7zip noto-fonts-emoji ttf-jetbrains-mono-nerd zsh zsh-autosuggestions zsh-syntax-highlighting ssh-tools power-profiles-daemon fuse firewalld"
 
 config["applications:other"]="helix zed starship aria2 rustup vlc telegram-desktop thunderbird rhythmbox libreoffice-fresh proxychains-ng"
 
@@ -200,6 +200,9 @@ arch-chroot /mnt grub-mkconfig -o /boot/grub/grub.cfg
 print_title "Enabling NetworkManager Service"
 arch-chroot /mnt systemctl enable NetworkManager
 
+print_title "Enabling firewalld Service"
+arch-chroot /mnt systemctl enable firewalld
+
 print_title "Installing Paru AUR Helper"
 arch-chroot -u "${config["username"]}" /mnt git clone https://aur.archlinux.org/paru-bin.git /home/"${config["username"]}"/paru-bin
 arch-chroot -u "${config["username"]}" /mnt bash -c "cd /home/"${config["username"]}"/paru-bin && makepkg -si"
@@ -329,6 +332,15 @@ print_subtitle "Installing MHRV-RS"
 arch-chroot -u "${config["username"]}" /mnt aria2c --continue=true "https://github.com/therealaleph/MasterHttpRelayVPN-RUST/releases/latest/download/mhrv-rs-linux-amd64.tar.gz" -d "/home/"${config["username"]}"/Applications"
 arch-chroot -u "${config["username"]}" /mnt mkdir -p "/home/"${config["username"]}"/Applications/mhrv-rs"
 arch-chroot -u "${config["username"]}" /mnt tar -xf "/home/"${config["username"]}"/Applications/mhrv-rs-linux-amd64.tar.gz" -C "/home/"${config["username"]}"/Applications/mhrv-rs"
+
+print_subtitle "Installing Logseq (v2.0.4)"
+arch-chroot -u "${config["username"]}" /mnt aria2c --continue=true "https://github.com/logseq/logseq/releases/download/2.0.4/Logseq-linux-x86_64-2.0.4.zip" -d "/home/"${config["username"]}"/Applications"
+arch-chroot -u "${config["username"]}" /mnt mkdir -p "/home/"${config["username"]}"/Applications/logseq"
+arch-chroot -u "${config["username"]}" /mnt unzip "/home/"${config["username"]}"/Applications/Logseq-linux-x86_64-2.0.4.zip" -d "/home/"${config["username"]}"/Applications/logseq"
+
+print_subtitle "Installing The Feed (v0.46.0-rc6)"
+arch-chroot -u "${config["username"]}" /mnt mkdir -p "/home/"${config["username"]}"/Applications/thefeed"
+arch-chroot -u "${config["username"]}" /mnt aria2c --continue=true "https://github.com/sartoopjj/thefeed/releases/download/v0.46.0-rc6/thefeed-client-v0.46.0-rc6-linux-amd64" -d "/home/"${config["username"]}"/Applications/thefeed"
 
 print_title "Installation Finished. Unmounting the /mnt"
 umount -R /mnt
